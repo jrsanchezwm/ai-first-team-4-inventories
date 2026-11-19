@@ -20,6 +20,12 @@ Build a four-week, four-person MVP for a device inventory. The app tracks synthe
 
 There is no shared contracts package. The API owns request validation with Zod.
 
+## Branch and pull request workflow
+
+- Never create, amend, or push commits directly on `main` or `dev`.
+- Make changes on a separate working branch, then propose them to `main` or `dev` through a pull request.
+- Changes may enter `main` or `dev` only by merging an approved pull request. Do not bypass this process with direct pushes, merges, or cherry-picks to either branch.
+
 ## Development and validation commands
 
 The repository is still a documentation and structure scaffold, so these commands are planned and are not available until package manifests, dependencies, and application entry points are added:
