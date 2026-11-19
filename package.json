@@ -1,0 +1,7 @@
+{
+  "name": "ai-first-team-4-inventories",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ]
+}
