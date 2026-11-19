@@ -1,0 +1,4 @@
+interface:
+  display_name: "West Monroe Brand for UI/UX"
+  short_description: "Build West Monroe UI with standalone brand rules"
+  default_prompt: "Use $west-monroe-brand-for-ui-ux for interface rules; whenever West Monroe artwork is needed, explicitly use $wm-brand-assets and its Azure-hosted URLs, never a local skill copy."

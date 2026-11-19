@@ -1,0 +1,7 @@
+interface:
+  display_name: "WM Brand Assets"
+  short_description: "Find and visually verify West Monroe assets"
+  default_prompt: "Use $wm-brand-assets to define the asset role, inspect a small candidate set, and return the exact approved URL or an explicit no-asset decision."
+
+policy:
+  allow_implicit_invocation: false
