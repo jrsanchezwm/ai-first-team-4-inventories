@@ -66,7 +66,7 @@ function PrimaryNavigation({ mobile = false }: { mobile?: boolean }) {
       >
         <InventoryIcon />
         Inventory
-        <span className="ml-auto rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-indigo-700">Preview</span>
+          <span className="ml-auto rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-indigo-700">API</span>
       </a>
       <button
         type="button"
@@ -101,7 +101,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
             Local development
           </div>
-          <p className="mt-2 text-xs leading-5 text-slate-500">This preview uses sample rows and does not save inventory changes.</p>
+            <p className="mt-2 text-xs leading-5 text-slate-500">Inventory changes are sent to the local device API.</p>
         </div>
       </aside>
 
@@ -116,7 +116,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600">
             <span className="size-1.5 rounded-full bg-amber-500" aria-hidden="true" />
-            Local preview
+            Local workspace
           </div>
         </header>
 
@@ -127,7 +127,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </main>
 
         <footer className="border-t border-slate-200 px-4 py-5 text-center text-xs text-slate-500 sm:px-8">
-          Device Inventory <span className="px-1 text-slate-300">·</span> Local development preview
+          Device Inventory <span className="px-1 text-slate-300">·</span> Local development
         </footer>
       </div>
     </div>
