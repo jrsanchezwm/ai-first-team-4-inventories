@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { usePageContext } from 'vike-react/usePageContext'
 import './styles.css'
 
 function InventoryMark() {
@@ -31,27 +32,28 @@ function LoanIcon() {
 }
 
 function PrimaryNavigation({ mobile = false }: { mobile?: boolean }) {
+  const { urlPathname } = usePageContext()
+  const isLoansPage = urlPathname.startsWith('/loans')
+
   if (mobile) {
     return (
       <nav aria-label="Primary navigation" className="flex items-center gap-2 overflow-x-auto px-4 py-2.5 lg:hidden">
         <a
           href="/"
-          aria-current="page"
-          className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700"
+          aria-current={!isLoansPage ? 'page' : undefined}
+          className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${!isLoansPage ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'}`}
         >
           <InventoryIcon />
           Inventory
         </a>
-        <button
-          type="button"
-          disabled
-          title="Loan screens are planned for a later week"
-          className="inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-400"
+        <a
+          href="/loans"
+          aria-current={isLoansPage ? 'page' : undefined}
+          className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${isLoansPage ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'}`}
         >
           <LoanIcon />
           Loans
-          <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Soon</span>
-        </button>
+        </a>
       </nav>
     )
   }
@@ -61,23 +63,20 @@ function PrimaryNavigation({ mobile = false }: { mobile?: boolean }) {
       <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Workspace</p>
       <a
         href="/"
-        aria-current="page"
-        className="flex items-center gap-3 rounded-xl bg-indigo-50 px-3 py-2.5 text-sm font-semibold text-indigo-700"
+        aria-current={!isLoansPage ? 'page' : undefined}
+        className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold ${!isLoansPage ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'}`}
       >
         <InventoryIcon />
         Inventory
-          <span className="ml-auto rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-indigo-700">API</span>
       </a>
-      <button
-        type="button"
-        disabled
-        title="Loan screens are planned for a later week"
-        className="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-400"
+      <a
+        href="/loans"
+        aria-current={isLoansPage ? 'page' : undefined}
+        className={`mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold ${isLoansPage ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'}`}
       >
         <LoanIcon />
         Loans
-        <span className="ml-auto rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Soon</span>
-      </button>
+      </a>
     </nav>
   )
 }
@@ -111,7 +110,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <span className="lg:hidden"><InventoryMark /></span>
             <div>
               <p className="hidden text-xs font-medium text-slate-500 sm:block">DEVICE INVENTORY <span className="px-1 text-slate-300">/</span> LOCAL WORKSPACE</p>
-              <p className="text-sm font-semibold text-slate-800 sm:hidden">Inventory preview</p>
+              <p className="text-sm font-semibold text-slate-800 sm:hidden">Device Inventory</p>
             </div>
           </div>
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600">

@@ -439,7 +439,7 @@ export function Page() {
                     <div className="flex items-center justify-end gap-2">
                       <button type="button" onClick={() => openPanel({ kind: 'edit', device })} className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50">Edit</button>
                       {device.status === 'loaned' ? (
-                        <span className="whitespace-nowrap text-[11px] text-slate-400" title="Use the dedicated loan and return flows">Loan flow</span>
+                        <a href="/loans" className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50">Manage loan</a>
                       ) : (
                         <button type="button" onClick={() => openPanel({ kind: 'status', device })} className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900">Change status</button>
                       )}
