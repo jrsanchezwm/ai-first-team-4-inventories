@@ -84,6 +84,12 @@ function PrimaryNavigation({ mobile = false }: { mobile?: boolean }) {
 export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
+      <a
+        href="#main-content"
+        className="sr-only z-50 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-indigo-700 shadow-lg focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:ring-2 focus:ring-indigo-600"
+      >
+        Skip to main content
+      </a>
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col border-r border-slate-200 bg-white px-5 py-6 lg:flex">
         <a href="/" className="flex items-center gap-3 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
           <InventoryMark />
@@ -121,7 +127,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
         <PrimaryNavigation mobile />
 
-        <main id="main-content" className="mx-auto w-full max-w-[1440px] px-4 py-7 sm:px-8 sm:py-9">
+        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1440px] px-4 py-7 outline-none sm:px-8 sm:py-9">
           {children}
         </main>
 

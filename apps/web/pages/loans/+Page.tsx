@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { API_BASE_URL, listDevices } from '../../src/devices/api'
@@ -54,9 +54,14 @@ function ReturnForm({
   onCancel: () => void
   onSubmit: (input: ReturnLoanInput) => void
 }) {
+  const headingRef = useRef<HTMLHeadingElement>(null)
   const [operatorId, setOperatorId] = useState('')
   const [status, setStatus] = useState<ReturnLoanInput['status']>('available')
   const [unavailableNote, setUnavailableNote] = useState('')
+
+  useEffect(() => {
+    headingRef.current?.focus()
+  }, [])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -70,7 +75,7 @@ function ReturnForm({
   return (
     <form onSubmit={handleSubmit} className="mt-4 space-y-4 rounded-xl border border-indigo-100 bg-indigo-50/50 p-4">
       <div>
-        <h3 className="text-sm font-semibold text-slate-900">Process return</h3>
+        <h3 ref={headingRef} tabIndex={-1} className="text-sm font-semibold text-slate-900 outline-none">Process return</h3>
         <p className="mt-1 text-xs text-slate-500">Record who received the device and whether it is ready for another loan.</p>
       </div>
 
@@ -111,7 +116,7 @@ function ReturnForm({
             disabled={isPending}
             rows={2}
             placeholder="Add a short reason or service note"
-            className="w-full resize-y rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
+            className="w-full resize-y rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none placeholder:text-slate-500 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
           />
         </label>
       )}
@@ -155,6 +160,20 @@ function LoanRow({
   onCancelReturn: () => void
   onReturn: (input: ReturnLoanInput) => void
 }) {
+  const returnButtonRef = useRef<HTMLButtonElement | null>(null)
+  const wasReturningRef = useRef(false)
+
+  useEffect(() => {
+    if (isReturning) {
+      wasReturningRef.current = true
+      return
+    }
+    if (wasReturningRef.current) {
+      returnButtonRef.current?.focus()
+      wasReturningRef.current = false
+    }
+  }, [isReturning])
+
   return (
     <article className="p-5 sm:px-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -164,7 +183,7 @@ function LoanRow({
           <p className="mt-1 text-sm text-slate-500">{device?.category ?? 'Inventory record could not be loaded'}</p>
         </div>
         {!isReturning && (
-          <button type="button" onClick={onBeginReturn} disabled={isAnyReturnPending} className="h-10 shrink-0 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 disabled:cursor-not-allowed disabled:opacity-50">
+          <button ref={returnButtonRef} type="button" aria-label={`Return device ${device?.assetTag ?? ''}`} onClick={onBeginReturn} disabled={isAnyReturnPending} className="h-10 shrink-0 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 disabled:cursor-not-allowed disabled:opacity-50">
             Return device
           </button>
         )}
@@ -206,6 +225,7 @@ export function Page() {
   const [formError, setFormError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [returningLoanId, setReturningLoanId] = useState<string | null>(null)
+  const noticeRef = useRef<HTMLParagraphElement>(null)
   const queryClient = useQueryClient()
 
   const devicesQuery = useQuery({ queryKey: devicesKey, queryFn: listDevices })
@@ -218,6 +238,10 @@ export function Page() {
   const operators = useMemo(() => employees.filter(isLoanOperator), [employees])
   const devicesById = useMemo(() => new Map(devices.map((device) => [device.id, device])), [devices])
   const employeesById = useMemo(() => new Map(employees.map((employee) => [employee.id, employee])), [employees])
+
+  useEffect(() => {
+    if (notice) noticeRef.current?.focus()
+  }, [notice])
 
   const issueMutation = useMutation<void, Error, CreateLoanInput>({
     mutationFn: createLoan,
@@ -281,7 +305,7 @@ export function Page() {
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Issue an available device to any seeded employee, then record its return with an IT/Admin operator.</p>
       </div>
 
-      {notice && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">{notice}</p>}
+      {notice && <p ref={noticeRef} tabIndex={-1} role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 outline-none">{notice}</p>}
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <section aria-labelledby="issue-loan-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/[0.02] sm:p-6">
