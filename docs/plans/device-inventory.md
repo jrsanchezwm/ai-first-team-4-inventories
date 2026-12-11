@@ -12,10 +12,11 @@ Included behavior follows `docs/scope.md`: synthetic seed data, device browsing 
 
 ## Repository findings
 
-- The repository contains the product, scope, architecture, and this draft plan; there is no approved plan template or approved implementation plan to follow.
-- `apps/web/package.json` and `apps/api/package.json` currently contain only package names. There are no application entry points, runtime dependencies, tests, CI workflow, database schema, or migrations yet.
-- `README.md` and `AGENTS.md` confirm the repository is at the documentation and structure stage. The commands listed below are planned and cannot be assumed to work until the runnable scaffold is added.
-- There is no shared contracts package. Request validation belongs in `apps/api` with Zod. The web app should call the API with native `fetch` and TanStack Query.
+- This plan remains a draft for team review; the repository has no separate approved implementation-plan template.
+- `apps/web/` now contains the Vike/React/Tailwind interface for inventory maintenance and loan/return flows, plus REST adapters using native `fetch` and TanStack Query. The adapter routes and payloads still need to match the API implementation.
+- `apps/api/package.json` remains a placeholder. There is no Hono runtime, request validation, database schema, migrations, seed data, API test suite, or CI workflow.
+- The root Bun workspace and lockfile exist. The web package has development and build scripts; there are no root scripts for lint, formatting, tests, or end-to-end checks yet.
+- There is no shared contracts package. API validation belongs in `apps/api` with Zod.
 
 ## Suggested four-person allocation
 
@@ -113,7 +114,7 @@ Once the runnable scaffold and scripts exist, run the repository-planned checks:
 - Product goal, users, and data boundary are documented in `docs/product-context.md`.
 - Approved feature scope, seed counts, and acceptance baseline are in `docs/scope.md`.
 - The selected architecture and entity/state baseline are in `docs/architecture.md`.
-- The current repository contains only documentation and minimal workspace package manifests; runnable app behavior is not implemented.
+- The web interface and API client adapters exist; server-side API, database persistence, and seed data are not implemented, so end-to-end behavior remains incomplete.
 
 ### Assumptions for this draft
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Build a four-week, four-person MVP for a device inventory. The app tracks synthetic employees and loanable devices, records loans and returns, and preserves loan history. The current repository is at the documentation and structure stage; do not claim that application flows exist until they are implemented.
+Build a four-week, four-person MVP for a device inventory. The web UI now includes inventory maintenance and loan/return flows. The API and persistence layers are not implemented yet; do not claim end-to-end journeys are complete until server routes, local persistence, and seed data are integrated and verified.
 
 ## Read before making changes
 
@@ -14,7 +14,7 @@ Build a four-week, four-person MVP for a device inventory. The app tracks synthe
 ## Repository map
 
 - `apps/web/`: Vike, React, and strict TypeScript user interface.
-- `apps/api/`: Bun and Hono API, Drizzle ORM, and SQLite data access.
+- `apps/api/`: placeholder package for the planned Bun/Hono API, Drizzle ORM, and SQLite data access.
 - `docs/`: product context, scope, architecture, and plans.
 - `AGENTS.md`: Codex instructions for this repository.
 
@@ -28,18 +28,13 @@ There is no shared contracts package. The API owns request validation with Zod.
 
 ## Development and validation commands
 
-The repository is still a documentation and structure scaffold, so these commands are planned and are not available until package manifests, dependencies, and application entry points are added:
+Install workspace dependencies from the repository root with `bun install`. From `apps/web`, the available commands are:
 
-- Web: `bun run dev:web`
-- API: `bun run dev:api`
-- Lint: `bun run lint`
-- Formatting check: `bun run format:check`
-- Type check: `bun run typecheck`
-- Vitest: `bun run test`
-- Playwright end-to-end: `bun run test:e2e`
-- Build: `bun run build`
+- Start the web app: `bun run dev`
+- Build the web app: `bun run build`
+- Type check: `bun x tsc --noEmit -p tsconfig.json`
 
-When the runtime scaffold is added, keep this list synchronized with the root package scripts and GitHub Actions workflow. Do not report a command as passing unless it was run successfully.
+The API runtime and root-level lint, formatting, test, end-to-end, and CI scripts are not implemented yet. Keep this section synchronized when those commands are added. Do not report a command as passing unless it was run successfully.
 
 ## Conventions and data boundaries
 
